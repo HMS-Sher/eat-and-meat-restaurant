@@ -1,254 +1,378 @@
-export const menuItems = [
-  // ==================== 🇵🇰 DESI DELIGHTS ====================
+export const menuCategories = [
+  "All",
+  "Pizza",
+  "Burgers",
+  "Sandwiches",
+  "Shawarma",
+  "Paratha Rolls",
+  "Pasta",
+  "Wings",
+  "Starters",
+  "Fries"
+];
+
+export const menuData = [
+  // ================= PIZZAS =================
   {
-    id: 101,
-    name: "Chicken Karahi (Desi Ghee)",
-    category: "Desi Delights",
-    price: 2450,
-    rating: 4.9,
-    description: "Bone-in chicken cooked in fresh tomatoes, green chilies, ginger, and authentic spices in real desi ghee.",
-    image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&q=80&w=800"
+    id: 'pizza-crown',
+    name: 'Special Crown Crust Pizza',
+    category: 'Pizza',
+    description: 'Special loaded crown crust pizza with rich cheese and toppings.',
+    prices: { s: '--', m: 1200, l: 1799 },
+    image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=500'
   },
   {
-    id: 102,
-    name: "Mutton Handi Special",
-    category: "Desi Delights",
-    price: 3850,
-    rating: 5.0,
-    description: "Tender boneless mutton cooked slow in a traditional clay pot with rich cream, yogurt, and aromatic spices.",
-    image: "https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&q=80&w=800"
+    id: 'pizza-fajita',
+    name: 'Special Fajita Pizza',
+    category: 'Pizza',
+    description: 'Spicy chicken fajita chunks with onions, capsicum, and heavy cheese.',
+    prices: { s: 550, m: 1050, l: 1699 },
+    image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=500'
   },
   {
-    id: 103,
-    name: "Beef Seekh Kabab Handi",
-    category: "Desi Delights",
-    price: 2150,
-    rating: 4.8,
-    description: "Charcoal-grilled beef seekh kababs simmered in a spicy, flavorful onion and tomato gravy.",
-    image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&q=80&w=800"
+    id: 'pizza-kebabis',
+    name: 'Special Kebabis Bites Pizza',
+    category: 'Pizza',
+    description: 'Loaded with flavorful kabab bites and secret sauce.',
+    prices: { s: 600, m: 1190, l: 1790 },
+    image: 'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'pizza-cheese-stuffed',
+    name: 'Special Cheese Stuffed Pizza',
+    category: 'Pizza',
+    description: 'Double crust stuffed with liquid mozzarella cheese.',
+    prices: { s: 650, m: 1290, l: 1950 },
+    image: 'https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'pizza-tikka-boti',
+    name: 'Special Tikka Boti Pizza',
+    category: 'Pizza',
+    description: 'Traditional desi tikka boti chunks baked to perfection.',
+    prices: { s: 600, m: 1100, l: 1690 },
+    image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&q=80&w=500'
   },
 
-  // ==================== 🍢 BARBECUE & TANDOOR ====================
+  // ================= BURGERS =================
   {
-    id: 301,
-    name: "Chicken Malai Boti",
-    category: "Barbecue & Tandoor",
-    price: 1150,
-    rating: 4.9,
-    description: "Melt-in-your-mouth boneless chicken marinated in cream, green chilies, and aromatic white spices, charcoal grilled.",
-    image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    id: 302,
-    name: "Charcoal Chicken Tikka Piece",
-    category: "Barbecue & Tandoor",
-    price: 580,
-    rating: 4.8,
-    description: "Traditional spicy marinated chicken quarter grilled over open charcoal embers, served with mint chutney.",
-    image: "https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    id: 303,
-    name: "Reshmi Beef Seekh Kabab",
-    category: "Barbecue & Tandoor",
-    price: 1250,
-    rating: 4.9,
-    description: "Juicy minced beef mixed with onions, herbs, and mild spices, skewed and wood-charcoal roasted.",
-    image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    id: 304,
-    name: "Smoky Lamb Chops BBQ",
-    category: "Barbecue & Tandoor",
-    price: 2650,
-    rating: 5.0,
-    description: "Tender lamb chops marinated in garlic rosemary rub and grilled over live embers.",
-    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800"
-  },
-
-  // ==================== 🌯 SHAWARMA & WRAPS ====================
-  {
-    id: 201,
-    name: "Arabic Chicken Shawarma",
-    category: "Shawarma & Wraps",
-    price: 490,
-    rating: 4.9,
-    description: "Shredded grilled chicken wrapped in fresh pita bread with garlic sauce, pickled cucumbers, and fries.",
-    image: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    id: 202,
-    name: "Zinger Loaded Paratha Roll",
-    category: "Shawarma & Wraps",
-    price: 550,
-    rating: 4.8,
-    description: "Crispy fried zinger chicken strip wrapped in a flaky paratha with spicy mayo, onions, and cheese.",
-    image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&q=80&w=800"
-  },
-
-  // ==================== 🍕 PIZZAS ====================
-  {
-    id: 1,
-    name: "Wood-Fired Pepperoni Passion",
-    category: "Gourmet Pizzas",
-    price: 1850,
-    rating: 4.9,
-    description: "Crispy thin crust topped with artisan pepperoni, fresh mozzarella, and house spicy tomato basil sauce.",
-    image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    id: 2,
-    name: "Smoky BBQ Chicken Supreme",
-    category: "Gourmet Pizzas",
-    price: 1950,
-    rating: 4.8,
-    description: "Grilled chicken breast, red onions, bell peppers, fresh cilantro, and hickory smoky BBQ sauce.",
-    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    id: 3,
-    name: "Artisan Margherita Special",
-    category: "Gourmet Pizzas",
-    price: 1550,
-    rating: 4.7,
-    description: "Traditional Neapolitan crust with fresh buffalo mozzarella, vine tomatoes, extra virgin olive oil, and basil.",
-    image: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&q=80&w=800"
-  },
-
-  // ==================== 🥩 STEAKS ====================
-  {
-    id: 5,
-    name: "Prime Dry-Aged Ribeye",
-    category: "Wood-Fired Steaks",
-    price: 3450,
-    rating: 5.0,
-    description: "28-day dry-aged 14oz ribeye steak seared over oak wood, served with garlic herb butter and rosemary.",
-    image: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    id: 6,
-    name: "Filet Mignon Signature",
-    category: "Wood-Fired Steaks",
-    price: 3950,
-    rating: 4.9,
-    description: "Tender center-cut beef filet, served with wild mushroom reduction sauce and truffle mashed potatoes.",
-    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800"
-  },
-
-  // ==================== 🍔 BURGERS ====================
-  {
-    id: 7,
-    name: "The Wagyu Beast Burger",
-    category: "Gourmet Burgers",
-    price: 1450,
-    rating: 4.9,
-    description: "Double Wagyu beef patty, aged cheddar, smoked brisket, crispy onion rings, and truffle mayo on brioche.",
-    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    id: 8,
-    name: "Smoky Bacon & Mushroom Burger",
-    category: "Gourmet Burgers",
-    price: 1250,
-    rating: 4.8,
-    description: "Angus beef patty with caramelized onions, sauteed mushrooms, crispy bacon, and melted Swiss cheese.",
-    image: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&q=80&w=800"
-  },
-
-  // ==================== 🥗 STARTERS ====================
-  {
-    id: 9,
-    name: "Crispy Loaded Buffalo Wings",
-    category: "Artisan Starters",
-    price: 990,
-    rating: 4.7,
-    description: "Tossed in house spicy buffalo glaze, served with blue cheese dip and fresh celery sticks.",
-    image: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    id: 10,
-    name: "Truffle Parmesan Fries",
-    category: "Artisan Starters",
-    price: 650,
-    rating: 4.8,
-    description: "Hand-cut potato fries tossed in white truffle oil, grated parmesan cheese, and fresh parsley.",
-    image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&q=80&w=800"
-  },
-
-  // ==================== 🍹 DRINKS & DESSERTS ====================
-  {
-    id: 11,
-    name: "Fresh Mint Lemonade Mojito",
-    category: "Drinks & Desserts",
+    id: 'burger-zinger',
+    name: 'Zinger Burger',
+    category: 'Burgers',
+    description: 'Crispy fried chicken breast fillet with lettuce and mayo.',
     price: 380,
-    rating: 4.9,
-    description: "Refreshing blend of fresh lemon juice, crushed mint leaves, sparkling soda, and cane syrup.",
-    image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=800"
+    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=500'
   },
   {
-    id: 13,
-    name: "Molten Lava Chocolate Cake",
-    category: "Drinks & Desserts",
-    price: 750,
-    rating: 5.0,
-    description: "Warm dark chocolate cake with a gooey molten chocolate core, served with French vanilla ice cream.",
-    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&q=80&w=800"
+    id: 'burger-peti',
+    name: 'Peti Burger',
+    category: 'Burgers',
+    description: 'Classic chicken patty burger with special sauce.',
+    price: 290,
+    image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&q=80&w=500'
   },
   {
-    id: 14,
-    name: "Espresso Single / Double",
-    category: "Drinks & Desserts",
-    price: 350,
-    rating: 4.8,
-    description: "Rich, full-bodied concentrated shot of pure espresso coffee.",
-    image: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=500&auto=format&fit=crop"
+    id: 'burger-chapli',
+    name: 'Chapli Burger',
+    category: 'Burgers',
+    description: 'Spicy traditional chapli kabab patty inside soft burger buns.',
+    price: 290,
+    image: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&q=80&w=500'
   },
   {
-    id: 15,
-    name: "Cappuccino Art",
-    category: "Drinks & Desserts",
+    id: 'burger-grill',
+    name: 'Grill Burger',
+    category: 'Burgers',
+    description: 'Juicy grilled chicken fillet with smoky flavor.',
+    price: 420,
+    image: 'https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'burger-kebab',
+    name: 'Kebab Burger',
+    category: 'Burgers',
+    description: 'Delicious chicken kabab style burger.',
+    price: 260,
+    image: 'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'burger-crunch-crispy',
+    name: 'Crunch and Crispy Burger',
+    category: 'Burgers',
+    description: 'Extra crispy chicken crunch with double crunch coating.',
+    price: 580,
+    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'burger-lawa',
+    name: 'Lawa Burger',
+    category: 'Burgers',
+    description: 'Molten cheese lava bursting inside a heavy chicken burger.',
+    price: 590,
+    image: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'burger-crunch-tower',
+    name: 'Crunch Tower Burger',
+    category: 'Burgers',
+    description: 'Double decker crispy zinger tower with cheese slice.',
+    price: 520,
+    image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'burger-bbq-peti-tower',
+    name: 'B.B.Q Peti Tower Burger',
+    category: 'Burgers',
+    description: 'BBQ flavored patty tower loaded with sauces.',
+    price: 480,
+    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'burger-special',
+    name: 'Special Burger',
+    category: 'Burgers',
+    description: 'Chef special grand burger loaded with extra cheese and meat.',
+    price: 590,
+    image: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&q=80&w=500'
+  },
+
+  // ================= SANDWICHES =================
+  {
+    id: 'sandwich-fajita',
+    name: 'Fajita Sandwich',
+    category: 'Sandwiches',
+    description: 'Grilled fajita chicken strips with veggies in toasted bread.',
     price: 550,
-    rating: 4.9,
-    description: "Classic rich espresso topped with steamed milk foam and art.",
-    image: "https://images.unsplash.com/photo-1534778101976-62847782c213?w=500&auto=format&fit=crop"
+    image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=500'
   },
   {
-    id: 16,
-    name: "Spanish Latte",
-    category: "Drinks & Desserts",
+    id: 'sandwich-crunch',
+    name: 'Crunch Sandwich',
+    category: 'Sandwiches',
+    description: 'Crispy fried chicken chunks with creamy mayo and lettuce.',
     price: 650,
-    rating: 5.0,
-    description: "Creamy espresso blended with textured milk and sweetened condensed milk.",
-    image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500&auto=format&fit=crop"
+    image: 'https://images.unsplash.com/photo-1539252554453-80ab65ce3586?auto=format&fit=crop&q=80&w=500'
   },
   {
-    id: 17,
-    name: "Special Elaichi Karak Chai",
-    category: "Drinks & Desserts",
+    id: 'sandwich-chapli',
+    name: 'Chapli Sandwich',
+    category: 'Sandwiches',
+    description: 'Desi style chapli kabab sandwich.',
+    price: 450,
+    image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'sandwich-club',
+    name: 'Club Sandwich',
+    category: 'Sandwiches',
+    description: 'Three-layered classic club sandwich with chicken, egg, and fries.',
+    price: 490,
+    image: 'https://images.unsplash.com/photo-1554456854-55a089fd0cbd?auto=format&fit=crop&q=80&w=500'
+  },
+
+  // ================= SHAWARMA =================
+  {
+    id: 'shawarma-chicken',
+    name: 'Chicken Shawarma',
+    category: 'Shawarma',
+    description: 'Tender chicken strips with garlic sauce wrapped in pita bread.',
+    price: 270,
+    image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'shawarma-zinger',
+    name: 'Zinger Shawarma',
+    category: 'Shawarma',
+    description: 'Crispy zinger strip wrapped with special garlic sauce and fries.',
+    price: 380,
+    image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'shawarma-platter',
+    name: 'Platter Shawarma',
+    category: 'Shawarma',
+    description: 'Open shawarma platter served with fries, salad, and extra chicken.',
+    price: 470,
+    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'shawarma-cheese',
+    name: 'Chicken Cheese Shawarma',
+    category: 'Shawarma',
+    description: 'Chicken shawarma loaded with melting cheese.',
+    price: 330,
+    image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=500'
+  },
+
+  // ================= PARATHA ROLLS =================
+  {
+    id: 'roll-chicken-paratha',
+    name: 'Chicken Paratha Roll',
+    category: 'Paratha Rolls',
+    description: 'Juicy chicken chunks wrapped inside a flaky fried paratha.',
+    price: 310,
+    image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'roll-zinger-paratha',
+    name: 'Zinger Paratha Roll',
+    category: 'Paratha Rolls',
+    description: 'Crispy zinger fillet rolled inside a hot paratha.',
+    price: 410,
+    image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'roll-chicken-cheese-paratha',
+    name: 'Chicken Cheese Paratha Roll',
+    category: 'Paratha Rolls',
+    description: 'Paratha roll loaded with chicken and gooey cheese.',
+    price: 380,
+    image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'roll-kebabish',
+    name: 'Kebabish Paratha Roll',
+    category: 'Paratha Rolls',
+    description: 'Flavorful kabab roll with signature chutneys.',
+    price: 290,
+    image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'wrap-chipotle',
+    name: 'Chipotle Wrap',
+    category: 'Paratha Rolls',
+    description: 'Spicy chipotle chicken wrapped in tortilla bread.',
+    price: 550,
+    image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=500'
+  },
+
+  // ================= PASTA =================
+  {
+    id: 'pasta-crispy',
+    name: 'Crispy Pasta',
+    category: 'Pasta',
+    description: 'Creamy pasta topped with crispy chicken pieces.',
+    price: 750,
+    image: 'https://images.unsplash.com/photo-1621996346565-e3d5d6281229?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'pasta-chicken-cheese',
+    name: 'Chicken Cheese Pasta',
+    category: 'Pasta',
+    description: 'Baked pasta with rich white sauce, chicken, and extra cheese.',
+    price: 690,
+    image: 'https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'pasta-alfredo',
+    name: 'Alfredo Pasta',
+    category: 'Pasta',
+    description: 'Classic creamy Italian alfredo pasta with grilled chicken.',
+    price: 750,
+    image: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&q=80&w=500'
+  },
+
+  // ================= WINGS =================
+  {
+    id: 'wings-special-malai',
+    name: 'Special Malai Wings',
+    category: 'Wings',
+    description: 'Creamy and tender malai flavored chicken wings.',
+    prices: { '5pcs': 350, '10pcs': 600 },
+    image: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'wings-pari-pari',
+    name: 'Pari Pari Wings',
+    category: 'Wings',
+    description: 'Spicy peri peri glazed chicken wings.',
+    prices: { '5pcs': 300, '10pcs': 550 },
+    image: 'https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'wings-hot',
+    name: 'Hot Wings',
+    category: 'Wings',
+    description: 'Fiery hot and crispy fried wings.',
+    prices: { '5pcs': 350, '10pcs': 600 },
+    image: 'https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'wings-grill',
+    name: 'Grill Wings',
+    category: 'Wings',
+    description: 'Smoky grilled wings with barbecue spices.',
+    prices: { '5pcs': 290, '10pcs': 500 },
+    image: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&q=80&w=500'
+  },
+
+  // ================= STARTERS =================
+  {
+    id: 'starter-nuggets-5',
+    name: 'Nuggets (5 pcs)',
+    category: 'Starters',
+    description: 'Crispy golden chicken nuggets.',
+    price: 290,
+    image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'starter-nuggets-10',
+    name: 'Nuggets (10 pcs)',
+    category: 'Starters',
+    description: 'Crispy golden chicken nuggets family pack.',
+    price: 500,
+    image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'starter-thai-broast',
+    name: 'Thai Broast',
+    category: 'Starters',
+    description: 'Crispy spiced Thai style fried chicken piece.',
+    price: 280,
+    image: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&q=80&w=500'
+  },
+
+  // ================= FRIES =================
+  {
+    id: 'fries-plain',
+    name: 'Plain Fries',
+    category: 'Fries',
+    description: 'Crispy salted French fries.',
     price: 250,
-    rating: 4.9,
-    description: "Traditional slow-brewed strong milk tea infused with green cardamom.",
-    image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=500&auto=format&fit=crop"
+    image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&q=80&w=500'
   },
   {
-    id: 18,
-    name: "Jasmine Green Tea",
-    category: "Drinks & Desserts",
-    price: 300,
-    rating: 4.7,
-    description: "Refreshing aromatic green tea infused with natural jasmine flowers.",
-    image: "https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?w=500&auto=format&fit=crop"
+    id: 'fries-garlic-mayo',
+    name: 'Garlic Mayo Fries',
+    category: 'Fries',
+    description: 'Fries drizzled with creamy garlic mayo sauce.',
+    price: 280,
+    image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'fries-special-cheese',
+    name: 'Special Cheese Fries',
+    category: 'Fries',
+    description: 'Fries topped with rich signature cheese sauce.',
+    price: 490,
+    image: 'https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'fries-loaded',
+    name: 'Loaded Fries',
+    category: 'Fries',
+    description: 'Fries loaded with chicken chunks, sauces, and veggies.',
+    price: 450,
+    image: 'https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 'fries-cheese-loaded',
+    name: 'Cheese Loaded Fries',
+    category: 'Fries',
+    description: 'Extremely loaded fries with extra cheese layer and chicken.',
+    price: 550,
+    image: 'https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&q=80&w=500'
   }
 ];
 
-export const menuCategories = [
-  "All Items",
-  "Desi Delights",
-  "Barbecue & Tandoor",
-  "Shawarma & Wraps",
-  "Gourmet Pizzas",
-  "Wood-Fired Steaks",
-  "Gourmet Burgers",
-  "Artisan Starters",
-  "Drinks & Desserts"
-];
+export const menuItems = menuData;

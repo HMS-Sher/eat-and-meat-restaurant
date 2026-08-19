@@ -8,36 +8,56 @@ import Footer from './components/Footer';
 import AdminLogin from './components/AdminLogin';
 import AdminPanel from './components/AdminPanel';
 import CartDrawer from './components/CartDrawer';
+import MenuModal from './components/MenuModal';
 import { menuItems as initialMenuItems } from './data/menuData';
 
 function App() {
-  // 1. LocalStorage setup: Pehle browser memory check karega, agar empty ho to default menuData uthayega
+  // Menu Items State (LocalStorage Sync)
   const [items, setItems] = useState(() => {
     const savedItems = localStorage.getItem('app_menu_items');
     return savedItems ? JSON.parse(savedItems) : initialMenuItems;
+  });
+
+  // Orders State (LocalStorage Sync)
+  const [orders, setOrders] = useState(() => {
+    const savedOrders = localStorage.getItem('app_orders');
+    return savedOrders ? JSON.parse(savedOrders) : [];
   });
 
   const [cart, setCart] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isAdminLoginOpen, setIsAdminLoginOpen] = useState(false);
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+  const [isMenuModalOpen, setIsMenuModalOpen] = useState(false);
 
-  // 2. LocalStorage Sync: Jab bhi items array me Add, Delete ya Update hoga, wo auto-save ho jayega
+  // Storage Sync
   useEffect(() => {
     localStorage.setItem('app_menu_items', JSON.stringify(items));
   }, [items]);
+
+  useEffect(() => {
+    localStorage.setItem('app_orders', JSON.stringify(orders));
+  }, [orders]);
 
   // Cart Handlers
   const handleAddToCart = (item) => setCart((prevCart) => [...prevCart, item]);
   const handleRemoveFromCart = (indexToRemove) => setCart(cart.filter((_, index) => index !== indexToRemove));
   const handleClearCart = () => setCart([]);
 
-  // Admin Handlers
+  // Order Placement Handler
+  const handlePlaceOrder = (orderDetails) => {
+    setOrders((prevOrders) => [orderDetails, ...prevOrders]);
+  };
+
+  // Order Status & Admin Controls
+  const handleDeleteOrder = (orderId) => {
+    setOrders((prevOrders) => prevOrders.filter(order => order.id !== orderId));
+  };
+
   const handleAddItem = (newItem) => setItems([newItem, ...items]);
   const handleDeleteItem = (id) => setItems(items.filter(item => item.id !== id));
   const handleUpdatePrice = (id, newPrice) => setItems(items.map(item => item.id === id ? { ...item, price: newPrice } : item));
 
-  // Smooth Scroll Handler
   const scrollToReservation = () => {
     const section = document.getElementById('reservation');
     if (section) section.scrollIntoView({ behavior: 'smooth' });
@@ -50,6 +70,7 @@ function App() {
         onOpenCart={() => setIsCartOpen(true)}
         onOpenAdmin={() => setIsAdminLoginOpen(true)}
         onOpenBookTable={scrollToReservation}
+        onOpenMenuModal={() => setIsMenuModalOpen(true)}
       />
       
       <Hero onOpenBookTable={scrollToReservation} />
@@ -58,16 +79,22 @@ function App() {
       <ContactSection />
       <Footer />
 
+      {/* Menu Modal */}
+      <MenuModal 
+        isOpen={isMenuModalOpen} 
+        onClose={() => setIsMenuModalOpen(false)} 
+        items={items}
+      />
+
       {/* Cart Drawer Component */}
-      {isCartOpen && (
-        <CartDrawer 
-          isOpen={isCartOpen}
-          cartItems={cart}
-          onClose={() => setIsCartOpen(false)}
-          onRemoveItem={handleRemoveFromCart}
-          onClearCart={handleClearCart}
-        />
-      )}
+      <CartDrawer 
+        isOpen={isCartOpen}
+        cartItems={cart}
+        onClose={() => setIsCartOpen(false)}
+        onRemoveItem={handleRemoveFromCart}
+        onClearCart={handleClearCart}
+        onPlaceOrder={handlePlaceOrder}
+      />
 
       {/* Admin Login Modal */}
       {isAdminLoginOpen && !isAdminAuthenticated && (
@@ -81,9 +108,11 @@ function App() {
       {isAdminAuthenticated && (
         <AdminPanel 
           items={items}
+          orders={orders}
           onAddItem={handleAddItem}
           onDeleteItem={handleDeleteItem}
           onUpdatePrice={handleUpdatePrice}
+          onDeleteOrder={handleDeleteOrder}
           onClose={() => setIsAdminAuthenticated(false)}
           onLogout={() => {
             setIsAdminAuthenticated(false);
