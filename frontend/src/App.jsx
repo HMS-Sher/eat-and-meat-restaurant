@@ -1,122 +1,98 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState, useEffect } from 'react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import MenuSection from './components/MenuSection';
+import ReservationSection from './components/ReservationSection';
+import ContactSection from './components/ContactSection';
+import Footer from './components/Footer';
+import AdminLogin from './components/AdminLogin';
+import AdminPanel from './components/AdminPanel';
+import CartDrawer from './components/CartDrawer';
+import { menuItems as initialMenuItems } from './data/menuData';
 
 function App() {
-  const [count, setCount] = useState(0)
+  // 1. LocalStorage setup: Pehle browser memory check karega, agar empty ho to default menuData uthayega
+  const [items, setItems] = useState(() => {
+    const savedItems = localStorage.getItem('app_menu_items');
+    return savedItems ? JSON.parse(savedItems) : initialMenuItems;
+  });
+
+  const [cart, setCart] = useState([]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isAdminLoginOpen, setIsAdminLoginOpen] = useState(false);
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+
+  // 2. LocalStorage Sync: Jab bhi items array me Add, Delete ya Update hoga, wo auto-save ho jayega
+  useEffect(() => {
+    localStorage.setItem('app_menu_items', JSON.stringify(items));
+  }, [items]);
+
+  // Cart Handlers
+  const handleAddToCart = (item) => setCart((prevCart) => [...prevCart, item]);
+  const handleRemoveFromCart = (indexToRemove) => setCart(cart.filter((_, index) => index !== indexToRemove));
+  const handleClearCart = () => setCart([]);
+
+  // Admin Handlers
+  const handleAddItem = (newItem) => setItems([newItem, ...items]);
+  const handleDeleteItem = (id) => setItems(items.filter(item => item.id !== id));
+  const handleUpdatePrice = (id, newPrice) => setItems(items.map(item => item.id === id ? { ...item, price: newPrice } : item));
+
+  // Smooth Scroll Handler
+  const scrollToReservation = () => {
+    const section = document.getElementById('reservation');
+    if (section) section.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="min-h-screen bg-[#0f0f0f] text-[#e5e5e5]">
+      <Navbar 
+        cartCount={cart.length} 
+        onOpenCart={() => setIsCartOpen(true)}
+        onOpenAdmin={() => setIsAdminLoginOpen(true)}
+        onOpenBookTable={scrollToReservation}
+      />
+      
+      <Hero onOpenBookTable={scrollToReservation} />
+      <MenuSection menuItemsList={items} onAddToCart={handleAddToCart} />
+      <ReservationSection /> 
+      <ContactSection />
+      <Footer />
 
-      <div className="ticks"></div>
+      {/* Cart Drawer Component */}
+      {isCartOpen && (
+        <CartDrawer 
+          isOpen={isCartOpen}
+          cartItems={cart}
+          onClose={() => setIsCartOpen(false)}
+          onRemoveItem={handleRemoveFromCart}
+          onClearCart={handleClearCart}
+        />
+      )}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      {/* Admin Login Modal */}
+      {isAdminLoginOpen && !isAdminAuthenticated && (
+        <AdminLogin 
+          onLoginSuccess={() => setIsAdminAuthenticated(true)}
+          onClose={() => setIsAdminLoginOpen(false)}
+        />
+      )}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      {/* Admin Panel Component */}
+      {isAdminAuthenticated && (
+        <AdminPanel 
+          items={items}
+          onAddItem={handleAddItem}
+          onDeleteItem={handleDeleteItem}
+          onUpdatePrice={handleUpdatePrice}
+          onClose={() => setIsAdminAuthenticated(false)}
+          onLogout={() => {
+            setIsAdminAuthenticated(false);
+            setIsAdminLoginOpen(false);
+          }}
+        />
+      )}
+    </div>
+  );
 }
 
-export default App
+export default App;
